@@ -57,7 +57,7 @@ Update the date at the top of the page each time, and read Safeguarding through 
 
 ## Files
 
-The pages are `index.html`, `beliefs.html`, `faq.html`, `resources.html`, `union-of-souls.html`,
-`before-the-umbrella.html` and `lineage-map.html`, with the policies in `privacy.html`, `safeguarding.html`,
-`conduct.html`, `terms.html` and `accessibility.html`. `404.html` is what GitHub shows for a missing page. Each carries its own styles. `news.json` is the notices feed.
+The pages are `index.html`, `teaching.html`, `beliefs.html`, `name.html`, `faq.html`, `resources.html`, `news.html`,
+`enquiries.html`, `union-of-souls.html`, `before-the-umbrella.html` and `lineage-map.html`, with the policies in `privacy.html`, `safeguarding.html`,
+`conduct.html`, `terms.html` and `accessibility.html`. `404.html` is what GitHub shows for a missing page. Each carries its own styles. `news.json` is the notices feed, shown on `news.html`.
 Everything else is images and the downloadable paper.
