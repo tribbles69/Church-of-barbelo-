@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Descent of Gnosis &mdash; The Church of Barbelo</title>
+<meta name="description" content="A map of the gnostic currents, in four strata on a pre-Gnostic substrate. From the working paper Before the Umbrella.">
+<meta property="og:title" content="The Descent of Gnosis">
+<meta property="og:description" content="A map of the gnostic currents, in four strata on a pre-Gnostic substrate. From the working paper Before the Umbrella.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tribbles69.github.io/Church-of-barbelo-/og-image.png">
+<meta property="og:url" content="https://tribbles69.github.io/Church-of-barbelo-/lineage-map.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E7E3D8">
+<link rel="icon" href="./favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700&family=Spectral:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14120E;
+  --vellum:#E7E3D8;
+  --card:#F2EFE6;
+  --lapis:#232C63;
+  --gilt:#96762F;
+  --muted:#6C6558;
+  --rule:rgba(20,18,14,.16);
+  --display:"Bodoni Moda",Georgia,serif;
+  --body:"Spectral",Georgia,serif;
+  --util:"Archivo",system-ui,sans-serif;
+  --wide:1120px;
+  --pad:clamp(1.25rem,5vw,3rem);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--vellum);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:400;
+  font-size:clamp(1.02rem,.98rem + .35vw,1.15rem);
+  line-height:1.68;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:var(--lapis);text-underline-offset:.22em;text-decoration-thickness:.5px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
+
+.wrap{width:100%;max-width:var(--wide);margin-inline:auto;padding-inline:var(--pad)}
+
+/* ---------- shared type ---------- */
+.eyebrow{
+  font-family:var(--util);
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gilt);
+  margin:0 0 1.1rem;
+}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.005em;margin:0}
+h2{font-size:clamp(1.85rem,1.4rem + 1.8vw,2.7rem);line-height:1.12}
+h3{font-size:1.2rem;line-height:1.3}
+.lede{font-size:1.12em;line-height:1.62}
+.muted{color:var(--muted)}
+
+/* ---------- header ---------- */
+.masthead{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--vellum) 94%,transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.masthead .wrap{display:flex;align-items:center;gap:.2rem 1rem;min-height:64px;flex-wrap:wrap;padding-block:.5rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;margin-right:auto}
+.brand img{width:26px;height:auto}
+.brand span{
+  font-family:var(--display);
+  font-size:.94rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.menu{
+  display:none;align-items:center;min-height:44px;padding:0 .2rem;background:none;border:0;cursor:pointer;
+  font-family:var(--util);font-size:.74rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);
+}
+.nav{display:flex;gap:1.15rem;flex-wrap:wrap}
+.nav a{
+  font-family:var(--util);
+  font-size:.74rem;
+  font-weight:500;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--ink);
+  text-decoration:none;
+  padding:.35rem 0;
+  border-bottom:1px solid transparent;
+}
+.nav a:hover{border-bottom-color:var(--gilt)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2.5rem,6vw,4.5rem);text-align:center}
+.seal{
+  position:relative;
+  width:min(300px,64vw);
+  aspect-ratio:1;
+  margin:0 auto clamp(1.75rem,4vw,2.75rem);
+}
+.seal::before{
+  content:"";
+  position:absolute;
+  inset:-22%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(150,118,47,.15) 0%,rgba(150,118,47,0) 62%);
+}
+.seal img{position:absolute;inset:0;width:100%;height:100%}
+.seal .ring{animation:turn 120s linear infinite}
+@keyframes turn{to{transform:rotate(-360deg)}}
+
+.wordmark{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(2.1rem,1.2rem + 4.2vw,4rem);
+  line-height:1.02;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  margin:0;
+}
+.wordmark .the{
+  display:block;
+  font-size:.28em;
+  letter-spacing:.5em;
+  margin-bottom:.7em;
+  text-indent:.5em;
+}
+.wordmark .of{
+  display:block;
+  font-size:.3em;
+  letter-spacing:.44em;
+  margin:.45em 0;
+  text-indent:.44em;
+}
+.epigraph{
+  max-width:34ch;
+  margin:clamp(1.6rem,4vw,2.4rem) auto 0;
+  font-style:italic;
+  font-size:1.05em;
+  color:var(--muted);
+  line-height:1.55;
+}
+.epigraph cite{display:block;font-style:normal;font-family:var(--util);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gilt);margin-top:1rem}
+.actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:clamp(1.75rem,4vw,2.5rem)}
+.btn{
+  font-family:var(--util);
+  font-size:.75rem;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+  padding:.85rem 1.5rem;
+  border:1px solid var(--ink);
+  color:var(--ink);
+  transition:background .18s ease,color .18s ease;
+}
+.btn:hover{background:var(--ink);color:var(--vellum)}
+.btn.solid{background:var(--ink);color:var(--vellum)}
+.btn.solid:hover{background:var(--lapis);border-color:var(--lapis);color:var(--vellum)}
+
+/* ---------- sections ---------- */
+.band{padding:clamp(3rem,8vw,5.5rem) 0;border-top:1px solid var(--rule);scroll-margin-top:70px}
+.band.raised{background:var(--card)}
+.band > .wrap > h2{max-width:22ch}
+.section-head{margin-bottom:clamp(1.75rem,4vw,2.5rem)}
+.split{display:grid;gap:clamp(1.5rem,4vw,3.5rem);grid-template-columns:1fr}
+@media(min-width:820px){
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+  .split .section-head{margin-bottom:0;position:sticky;top:92px}
+}
+.prose p{margin:0 0 1.1em}
+.prose p:last-child{margin-bottom:0}
+
+/* ---------- glossary of terms ---------- */
+.terms{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.terms li{padding:1.5rem 0;border-top:1px solid var(--rule)}
+.terms li:first-child{border-top:none;padding-top:0}
+.terms li:last-child{padding-bottom:0}
+.terms .term{
+  display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-bottom:.4rem;
+}
+.terms .term b{font-family:var(--display);font-weight:500;font-size:1.25rem}
+.terms .term i{
+  font-family:var(--util);font-style:normal;font-size:.66rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gilt);
+}
+.terms p{margin:0;color:var(--muted)}
+
+/* ---------- news ---------- */
+.entries{display:grid;gap:0;margin-top:1rem}
+.entry{
+  display:grid;gap:.4rem 2rem;padding:1.75rem 0;border-top:1px solid var(--rule);
+}
+.entry:last-child{border-bottom:1px solid var(--rule)}
+@media(min-width:720px){
+  .entry{grid-template-columns:10rem minmax(0,1fr)}
+}
+.entry .meta{font-family:var(--util);font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gilt);padding-top:.35rem}
+.entry .meta span{display:block;color:var(--muted);letter-spacing:.14em;margin-top:.3rem}
+.entry h3{margin-bottom:.35rem}
+.entry p{margin:0;color:var(--muted)}
+.entry a.more{font-family:var(--util);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:inline-block;margin-top:.7rem}
+.feed-note{font-family:var(--util);font-size:.78rem;color:var(--muted);margin-top:1.5rem}
+
+/* ---------- links ---------- */
+.links{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media(min-width:700px){.links{grid-template-columns:1fr 1fr}}
+.links li{background:var(--vellum);padding:1.5rem}
+.band.raised .links li{background:var(--card)}
+.links a{
+  font-family:var(--display);font-size:1.15rem;text-decoration:none;
+  display:inline-flex;align-items:baseline;gap:.5rem;
+}
+.links a::after{content:"\2192";font-family:var(--util);font-size:.85rem;transition:transform .18s ease}
+.links a:hover::after{transform:translateX(4px)}
+.links p{margin:.45rem 0 0;font-size:.95rem;color:var(--muted)}
+
+/* ---------- enquiries ---------- */
+.routes{display:grid;gap:1.5rem;margin-top:2rem}
+@media(min-width:760px){.routes{grid-template-columns:repeat(3,1fr)}}
+.route{border-top:2px solid var(--ink);padding-top:1.1rem}
+.route h3{font-size:1.05rem;margin-bottom:.4rem}
+.route p{margin:0 0 .8rem;font-size:.95rem;color:var(--muted)}
+.route a{font-family:var(--util);font-size:.78rem;letter-spacing:.06em;word-break:break-word}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:var(--vellum);padding:clamp(2.75rem,6vw,4rem) 0}
+.foot a{color:var(--vellum)}
+.foot .wrap{display:grid;gap:1.75rem;justify-items:center;text-align:center}
+.foot img{width:44px;filter:invert(1);opacity:.85}
+.foot .sig{font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;font-size:.9rem}
+.foot small{font-family:var(--util);font-size:.72rem;letter-spacing:.06em;color:rgba(231,227,216,.62);line-height:1.9}
+
+@media(max-width:620px){
+  .masthead .wrap{min-height:56px;gap:0 .75rem;padding-block:0}
+  .brand span{font-size:.8rem;letter-spacing:.12em}
+  .menu:not([hidden]){display:inline-flex}
+  .nav{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem;padding:.25rem 0 .9rem}
+  .nav a{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+  .menu[aria-expanded="false"] + .nav{display:none}
+  .btn{padding-inline:1.1rem}
+  .band{scroll-margin-top:56px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .seal .ring{animation:none}
+  *{transition-duration:.01ms !important}
+}
+.map{max-width:1200px;margin:0 auto;padding:0}
+.map-scroll{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+.map-scroll svg{display:block;width:100%;min-width:900px;height:auto}
+.map-key{font-family:var(--util);font-size:.85rem;color:var(--muted);margin:1rem 0 0;line-height:1.7}
+.map-hint{display:none}
+@media(max-width:1020px){.map-hint{display:block;margin:0 0 .75rem}}
+</style>
+<style>
+.doc{padding-block:clamp(2.5rem,7vw,4.5rem) clamp(3rem,8vw,5rem)}
+.doc-head{text-align:center;max-width:38rem;margin:0 auto clamp(2.5rem,6vw,4rem)}
+.doc-head img{width:clamp(52px,11vw,68px);margin:0 auto 2rem}
+.doc-head h1{font-size:clamp(2rem,1.3rem + 3vw,3.1rem);line-height:1.1;margin-bottom:1rem}
+.doc-head .sub{font-style:italic;color:var(--muted);margin:0 0 1.5rem;font-size:1.02em}
+.doc-head .issue{font-family:var(--util);font-size:.68rem;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gilt);line-height:1.9;margin:0}
+.paper{max-width:36rem;margin:0 auto}
+.paper h2{font-size:clamp(1.3rem,1.1rem + .7vw,1.6rem);line-height:1.25;
+  margin:clamp(2.4rem,5vw,3.2rem) 0 1.1rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
+.paper h2:first-child{margin-top:0;padding-top:0;border-top:none}
+.paper h3{font-family:var(--display);font-weight:500;font-size:1.1rem;margin:2rem 0 .8rem}
+.paper p{margin:0 0 1.15em}
+.paper strong{font-weight:600}
+.paper hr{border:none;border-top:1px solid var(--rule);margin:2.5rem 0}
+.plate{margin:2.5rem 0;padding:0}
+.plate img{width:100%;border:1px solid var(--rule)}
+.plate figcaption{font-size:.88rem;color:var(--muted);margin-top:.9rem;line-height:1.55}
+.plate figcaption b{font-family:var(--display);font-weight:500}
+.plate a{text-decoration:none}
+.plate figcaption a{font-family:var(--util);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;display:inline-block;margin-top:.5rem}
+.footnote{margin-top:clamp(2.5rem,6vw,3.5rem);padding-top:1.5rem;border-top:1px solid var(--rule);
+  font-size:.88rem;color:var(--muted)}
+.footnote hr{display:none}
+.footnote ol{padding-left:1.2rem;margin:0}
+.footnote li{margin-bottom:.9rem}
+.footnote li p{margin:0 0 .4em}
+.footnote-backref{text-decoration:none;margin-left:.3em}
+sup a{text-decoration:none;font-family:var(--util);font-size:.7em;padding:0 .1em}
+.doc-nav{max-width:36rem;margin:clamp(2.5rem,6vw,3.5rem) auto 0;padding-top:1.5rem;
+  border-top:1px solid var(--rule);display:flex;gap:1.5rem;flex-wrap:wrap}
+.doc-nav a{font-family:var(--util);font-size:.74rem;font-weight:500;letter-spacing:.13em;
+  text-transform:uppercase;text-decoration:none}
+.doc-nav a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="./mark.png" alt=""><span>Church of Barbelo</span></a>
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="true" hidden>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#welcome">Welcome</a>
+      <a href="index.html#teaching">Teaching</a>
+      <a href="beliefs.html">What we hold</a>
+      <a href="resources.html">Resources</a>
+      <a href="faq.html">Questions</a>
+      <a href="index.html#barbeline">The name</a>
+      <a href="index.html#news">News</a>
+      <a href="index.html#library">Library</a>
+      <a href="index.html#enquiries">Enquiries</a>
+    </nav>
+  </div>
+</header>
+<script>
+/* The menu button on phones. Without scripts the links simply stay open. */
+(function(){
+  var b=document.querySelector('.menu'),n=document.getElementById('nav');
+  b.hidden=false;
+  function set(o){b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'}
+  set(false);
+  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+})();
+</script>
+
+<main class="doc wrap">
+  <div class="doc-head">
+    <img src="./mark.png" alt="">
+    <h1>The Descent of Gnosis</h1>
+    <p class="sub">Four strata of gnostic current on a pre-Gnostic substrate</p>
+    <p class="issue">Figure 1 of Before the Umbrella<br>The Rt Revd Aaron Clews</p>
+  </div>
+</div>
+<div class="map">
+  <p class="map-key map-hint">Swipe sideways to see the whole map.</p>
+  <div class="map-scroll" tabindex="0" role="region" aria-label="Lineage map">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-labelledby="t d" font-family="Spectral, Georgia, 'Times New Roman', serif"><title id="t">The descent of gnosis</title><desc id="d">Five bands from top to bottom: pre-Gnostic substrate, proto-Gnostic, post-Christo, transmission and reconstructionist, with arrows showing descent between groups.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a5448"/></marker></defs>
+<rect width="1200" height="1500" fill="#F2EFE6"/>
+<rect x="12" y="20" width="1176" height="190" rx="6" fill="#EDEAE1" stroke="#6C6558" stroke-opacity=".45"/><text x="32" y="56" font-size="24" fill="#6C6558" font-weight="600">Pre-Gnostic substrate</text><text x="32" y="78" font-size="15" fill="#5a5448">c. 6th c. BCE to 1st c. CE</text>
+<rect x="12" y="230" width="1176" height="370" rx="6" fill="#E6EDE4" stroke="#2F6B54" stroke-opacity=".45"/><text x="32" y="266" font-size="24" fill="#2F6B54" font-weight="600">Proto-Gnostic</text><text x="32" y="288" font-size="15" fill="#5a5448">1st c. CE</text>
+<rect x="12" y="620" width="1176" height="300" rx="6" fill="#F2EAD3" stroke="#8A6A1F" stroke-opacity=".45"/><text x="32" y="656" font-size="24" fill="#8A6A1F" font-weight="600">Post-Christo</text><text x="32" y="678" font-size="15" fill="#5a5448">2nd c. CE</text>
+<rect x="12" y="940" width="1176" height="330" rx="6" fill="#EFE5EE" stroke="#6D3F78" stroke-opacity=".45"/><text x="32" y="976" font-size="24" fill="#6D3F78" font-weight="600">Transmission</text><text x="32" y="998" font-size="15" fill="#5a5448">3rd to 14th c. CE</text>
+<rect x="12" y="1290" width="1176" height="195" rx="6" fill="#E4E9F1" stroke="#2B4C82" stroke-opacity=".45"/><text x="32" y="1326" font-size="24" fill="#2B4C82" font-weight="600">Reconstructionist</text><text x="32" y="1348" font-size="15" fill="#5a5448">1890 to the present</text>
+<line x1="130" y1="174" x2="325" y2="421" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="281" y1="174" x2="360" y2="421" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="460" y1="174" x2="595" y2="306" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="605" y1="174" x2="630" y2="306" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="890" y1="174" x2="685" y2="306" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="125" y1="364" x2="125" y2="406" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="125" y1="464" x2="125" y2="506" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="140" y1="564" x2="210" y2="701" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="585" y1="364" x2="420" y2="421" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="664" y1="364" x2="711" y2="421" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="704" y1="364" x2="831" y2="421" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="718" y1="357" x2="977" y2="428" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="370" y1="479" x2="370" y2="521" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="636" y1="364" x2="594" y2="701" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="225" y1="759" x2="225" y2="821" stroke="#5a5448" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="552" y1="759" x2="470" y2="821" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="602" y1="759" x2="628" y2="821" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="718" y1="850" x2="737" y2="850" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="576" y1="759" x2="444" y2="1026" stroke="#5a5448" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="384" y1="1084" x2="276" y2="1151" stroke="#5a5448" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="508" y1="1048" x2="612" y2="1038" stroke="#5a5448" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="690" y1="1059" x2="690" y2="1096" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="690" y1="1154" x2="690" y2="1191" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="661" y1="1249" x2="589" y2="1321" stroke="#5a5448" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="520" y1="1379" x2="470" y2="1416" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="600" y1="1379" x2="650" y2="1416" stroke="#5a5448" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="1000" y1="1379" x2="1000" y2="1416" stroke="#5a5448" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="34.0" y="118.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6C6558" stroke-width="1.3"/><text x="110" y="143" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Nehushtan</text><text x="110" y="161" font-size="12.5" text-anchor="middle" fill="#5a5448">suppressed serpent-cult</text>
+<rect x="197.0" y="118.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6C6558" stroke-width="1.3"/><text x="273" y="143" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Merkabah</text><text x="273" y="161" font-size="11.5" text-anchor="middle" fill="#5a5448">ascent through gated heavens</text>
+<rect x="360.0" y="118.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6C6558" stroke-width="1.3"/><text x="436" y="143" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Enochic Judaism</text><text x="436" y="161" font-size="12.5" text-anchor="middle" fill="#5a5448">the fallen Watchers</text>
+<rect x="524.0" y="118.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6C6558" stroke-width="1.3"/><text x="600" y="143" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Qumran-Essene</text><text x="600" y="161" font-size="12.5" text-anchor="middle" fill="#5a5448">light against darkness</text>
+<rect x="688.0" y="118.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6C6558" stroke-width="1.3"/><text x="764" y="143" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Philo</text><text x="764" y="161" font-size="12.5" text-anchor="middle" fill="#5a5448">allegory, intermediaries</text>
+<rect x="851.0" y="118.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6C6558" stroke-width="1.3"/><text x="927" y="143" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Middle Platonism</text><text x="927" y="161" font-size="12.5" text-anchor="middle" fill="#5a5448">Numenius</text>
+<rect x="1014.0" y="118.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6C6558" stroke-width="1.3"/><text x="1090" y="143" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Iranian dualism</text><text x="1090" y="161" font-size="12.5" text-anchor="middle" fill="#5a5448">influence contested</text>
+<rect x="49.0" y="308.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2F6B54" stroke-width="1.3"/><text x="125" y="333" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Simonians</text><text x="125" y="351" font-size="12.5" text-anchor="middle" fill="#5a5448">Simon Magus</text>
+<rect x="49.0" y="408.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2F6B54" stroke-width="1.3"/><text x="125" y="440" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Menander</text>
+<rect x="49.0" y="508.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2F6B54" stroke-width="1.3"/><text x="125" y="533" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Saturninus</text><text x="125" y="551" font-size="12.5" text-anchor="middle" fill="#5a5448">Antioch</text>
+<rect x="564.0" y="308.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2F6B54" stroke-width="3"/><text x="640" y="333" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Sethian gnosis</text><text x="640" y="351" font-size="12.5" text-anchor="middle" fill="#5a5448">Apocryphon of John</text>
+<rect x="294.0" y="423.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#C2591F" stroke-width="3"/><text x="370" y="448" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">“Ophite” material</text><text x="370" y="466" font-size="12.5" text-anchor="middle" fill="#5a5448">serpent as revealer</text>
+<rect x="294.0" y="523.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2F6B54" stroke-width="1.3"/><text x="370" y="555" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Borborites</text>
+<rect x="659.0" y="423.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2F6B54" stroke-width="1.3"/><text x="735" y="455" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Barbeloites</text>
+<rect x="819.0" y="423.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2F6B54" stroke-width="1.3"/><text x="895" y="455" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Naassenes</text>
+<rect x="979.0" y="423.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2F6B54" stroke-width="1.3"/><text x="1055" y="455" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Cainites</text>
+<rect x="149.0" y="703.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#8A6A1F" stroke-width="1.3"/><text x="225" y="728" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Basilideans</text><text x="225" y="746" font-size="12.5" text-anchor="middle" fill="#5a5448">Alexandria</text>
+<rect x="149.0" y="823.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#8A6A1F" stroke-width="1.3"/><text x="225" y="855" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Carpocratians</text>
+<rect x="514.0" y="703.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#8A6A1F" stroke-width="3"/><text x="590" y="735" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Valentinians</text>
+<rect x="356.0" y="823.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#8A6A1F" stroke-width="1.3"/><text x="432" y="848" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Italic school</text><text x="432" y="866" font-size="12.5" text-anchor="middle" fill="#5a5448">Ptolemy, Heracleon</text>
+<rect x="564.0" y="823.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#8A6A1F" stroke-width="1.3"/><text x="640" y="848" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Oriental school</text><text x="640" y="866" font-size="12.5" text-anchor="middle" fill="#5a5448">Theodotus</text>
+<rect x="739.0" y="823.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#8A6A1F" stroke-width="1.3"/><text x="815" y="848" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Marcosians</text><text x="815" y="866" font-size="12.5" text-anchor="middle" fill="#5a5448">Marcus</text>
+<rect x="819.0" y="703.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#8A6A1F" stroke-width="1.3"/><text x="895" y="728" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Cerinthus</text><text x="895" y="746" font-size="12.5" text-anchor="middle" fill="#5a5448">dualist-adjacent</text>
+<rect x="994.0" y="703.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#8A6A1F" stroke-width="1.3"/><text x="1070" y="728" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Marcion</text><text x="1070" y="746" font-size="12.5" text-anchor="middle" fill="#5a5448">dualist-adjacent</text>
+<rect x="994.0" y="823.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#8A6A1F" stroke-width="1.3"/><text x="1070" y="848" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Bardaisanites</text><text x="1070" y="866" font-size="12.5" text-anchor="middle" fill="#5a5448">Syria</text>
+<rect x="354.0" y="1028.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6D3F78" stroke-width="3"/><text x="430" y="1053" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Manichaeism</text><text x="430" y="1071" font-size="12.5" text-anchor="middle" fill="#5a5448">Mani, 3rd c.</text>
+<rect x="154.0" y="1153.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6D3F78" stroke-width="1.3"/><text x="230" y="1178" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Priscillianism</text><text x="230" y="1196" font-size="12.5" text-anchor="middle" fill="#5a5448">Iberia, 4th c.</text>
+<rect x="614.0" y="1003.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6D3F78" stroke-width="1.3"/><text x="690" y="1028" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Paulicians</text><text x="690" y="1046" font-size="12.5" text-anchor="middle" fill="#5a5448">Armenia, 7th c.</text>
+<rect x="614.0" y="1098.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#6D3F78" stroke-width="1.3"/><text x="690" y="1123" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Bogomils</text><text x="690" y="1141" font-size="12.5" text-anchor="middle" fill="#5a5448">Balkans, 10th c.</text>
+<rect x="595.0" y="1193.0" width="190" height="54" rx="5" fill="#FFFDF7" stroke="#6D3F78" stroke-width="1.3"/><text x="690" y="1218" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Cathars</text><text x="690" y="1236" font-size="11.5" text-anchor="middle" fill="#5a5448">Languedoc, 12th to 13th c.</text>
+<rect x="935.0" y="1028.0" width="190" height="54" rx="5" fill="#FFFDF7" stroke="#137F7A" stroke-width="3"/><text x="1030" y="1053" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Mandaeism</text><text x="1030" y="1071" font-size="12.5" text-anchor="middle" fill="#5a5448">the one unbroken survival</text>
+<rect x="484.0" y="1323.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2B4C82" stroke-width="1.3"/><text x="560" y="1348" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Église Gnostique</text><text x="560" y="1366" font-size="12.5" text-anchor="middle" fill="#5a5448">Doinel, 1890</text>
+<rect x="335.0" y="1418.0" width="190" height="54" rx="5" fill="#FFFDF7" stroke="#2B4C82" stroke-width="1.3"/><text x="430" y="1450" font-size="14" text-anchor="middle" fill="#14120E" font-weight="600">Apostolic Johannite Church</text>
+<rect x="614.0" y="1418.0" width="152" height="54" rx="5" fill="#FFFDF7" stroke="#2B4C82" stroke-width="1.3"/><text x="690" y="1443" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Ecclesia Gnostica</text><text x="690" y="1461" font-size="12.5" text-anchor="middle" fill="#5a5448">Hoeller</text>
+<rect x="905.0" y="1323.0" width="190" height="54" rx="5" fill="#FFFDF7" stroke="#2B4C82" stroke-width="1.3"/><text x="1000" y="1348" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Nag Hammadi recovery</text><text x="1000" y="1366" font-size="12.5" text-anchor="middle" fill="#5a5448">from 1945</text>
+<rect x="905.0" y="1418.0" width="190" height="54" rx="5" fill="#FFFDF7" stroke="#2B4C82" stroke-width="1.3"/><text x="1000" y="1443" font-size="15.5" text-anchor="middle" fill="#14120E" font-weight="600">Neo-Sethian revival</text><text x="1000" y="1461" font-size="12.5" text-anchor="middle" fill="#5a5448">scholarship-driven</text>
+</svg>
+  </div>
+  <p class="map-key">Solid arrows mark generally accepted descent or direct influence. Dashed arrows mark contested or reconstructed transmission. The orange border marks the material at issue in the paper; the teal border marks Mandaeism, the one unbroken survival. Section 5 of the paper explains the scheme and its limits.</p>
+</div>
+<div class="wrap">
+  <p class="doc-nav"><a href="before-the-umbrella.html">&larr; Back to the paper</a></p>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="./mark.png" alt="">
+    <p class="sig">The Church of Barbelo</p>
+    <small>&copy; <span id="year">2026</span> The Church of Barbelo. All rights reserved.<br>
+      Companion project: <a href="https://tribbles69.github.io/pleroma-archive/">The Pleroma Archive</a></small>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

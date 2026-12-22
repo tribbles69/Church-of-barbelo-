@@ -8,7 +8,9 @@
 <meta property="og:title" content="Resources">
 <meta property="og:description" content="Free primary sources, reading and a glossary for the Barbeline Gnostic tradition.">
 <meta property="og:type" content="article">
-<meta property="og:image" content="./og-image.png">
+<meta property="og:image" content="https://tribbles69.github.io/Church-of-barbelo-/og-image.png">
+<meta property="og:url" content="https://tribbles69.github.io/Church-of-barbelo-/resources.html">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E7E3D8">
 <link rel="icon" href="./favicon.png" sizes="64x64">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -73,7 +75,7 @@ h3{font-size:1.2rem;line-height:1.3}
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);
 }
-.masthead .wrap{display:flex;align-items:center;gap:1rem;min-height:64px;flex-wrap:wrap}
+.masthead .wrap{display:flex;align-items:center;gap:.2rem 1rem;min-height:64px;flex-wrap:wrap;padding-block:.5rem}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;margin-right:auto}
 .brand img{width:26px;height:auto}
 .brand span{
@@ -81,6 +83,10 @@ h3{font-size:1.2rem;line-height:1.3}
   font-size:.94rem;
   letter-spacing:.16em;
   text-transform:uppercase;
+}
+.menu{
+  display:none;align-items:center;min-height:44px;padding:0 .2rem;background:none;border:0;cursor:pointer;
+  font-family:var(--util);font-size:.74rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);
 }
 .nav{display:flex;gap:1.15rem;flex-wrap:wrap}
 .nav a{
@@ -238,12 +244,13 @@ h3{font-size:1.2rem;line-height:1.3}
 .foot small{font-family:var(--util);font-size:.72rem;letter-spacing:.06em;color:rgba(231,227,216,.62);line-height:1.9}
 
 @media(max-width:620px){
-  .masthead .wrap{flex-wrap:nowrap;gap:.75rem;min-height:56px}
-  .brand span{display:none}
-  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:.95rem;
-    -webkit-mask-image:linear-gradient(to right,#000 86%,transparent);mask-image:linear-gradient(to right,#000 86%,transparent)}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{white-space:nowrap;font-size:.7rem;letter-spacing:.1em}
+  .masthead .wrap{min-height:56px;gap:0 .75rem;padding-block:0}
+  .brand span{font-size:.8rem;letter-spacing:.12em}
+  .menu:not([hidden]){display:inline-flex}
+  .nav{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem;padding:.25rem 0 .9rem}
+  .nav a{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+  .menu[aria-expanded="false"] + .nav{display:none}
+  .btn{padding-inline:1.1rem}
   .band{scroll-margin-top:56px}
 }
 
@@ -326,7 +333,8 @@ h3{font-size:1.2rem;line-height:1.3}
       <img src="./mark.png" alt="">
       <span>Church of Barbelo</span>
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="true" hidden>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="index.html#welcome">Welcome</a>
       <a href="index.html#teaching">Teaching</a>
       <a href="beliefs.html">What we hold</a>
@@ -339,6 +347,17 @@ h3{font-size:1.2rem;line-height:1.3}
     </nav>
   </div>
 </header>
+<script>
+/* The menu button on phones. Without scripts the links simply stay open. */
+(function(){
+  var b=document.querySelector('.menu'),n=document.getElementById('nav');
+  b.hidden=false;
+  function set(o){b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'}
+  set(false);
+  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+})();
+</script>
 
 <main class="doc wrap">
 
@@ -368,7 +387,7 @@ h3{font-size:1.2rem;line-height:1.3}
           <p>The most substantial early account of the Ophite system: the serpent, the demiurge and the archons.</p>
         </li>
         <li>
-          <a href="https://www.newadvent.org/fathers/050105.htm">Hippolytus, <em>Refutation of All Heresies</em>, Book V</a>
+          <a href="https://tribbles69.github.io/pleroma-archive/texts/refutation-of-all-heresies-book-5/">Hippolytus, <em>Refutation of All Heresies</em>, Book V</a>
           <p>Early third century. The Naassenes, who took their name from the Hebrew word for serpent, and related groups.</p>
         </li>
         <li>
@@ -376,8 +395,8 @@ h3{font-size:1.2rem;line-height:1.3}
           <p>Around 248 CE. Origen&rsquo;s description of the Ophite Diagram, a map of the heavens enclosed by the serpent Leviathan.</p>
         </li>
         <li>
-          <a href="https://sacred-texts.com/chr/ps/">The <em>Pistis Sophia</em>, translated by G.R.S. Mead</a>
-          <p>A Gnostic text preserved in Coptic, in Mead&rsquo;s 1921 translation. Later than our layer, but rich in its cosmology.</p>
+          <a href="https://tribbles69.github.io/pleroma-archive/texts/pistis-sophia/">The <em>Pistis Sophia</em>, translated by George Horner</a>
+          <p>A Gnostic text preserved in Coptic. Later than our layer, but rich in its cosmology. Horner&rsquo;s 1924 translation is word for word; for an easier read, try <a href="https://sacred-texts.com/chr/ps/">G.R.S. Mead&rsquo;s of 1921</a>.</p>
         </li>
       </ul>
     </section>
@@ -395,7 +414,7 @@ h3{font-size:1.2rem;line-height:1.3}
         </li>
         <li>
           <a href="https://tribbles69.github.io/pleroma-archive/">The Pleroma Archive</a>
-          <p>Our companion library of restored texts and submitted writing, kept editorially independent of the Church.</p>
+          <p>Our companion library: Gnostic texts, hostile witnesses and commentary, all free to read. Kept editorially independent of the Church.</p>
         </li>
       </ul>
     </section>
@@ -427,7 +446,7 @@ h3{font-size:1.2rem;line-height:1.3}
         <dt>Pleroma</dt><dd>&ldquo;The fullness&rdquo;: the whole, undivided realm of light.</dd>
         <dt>Aeon</dt><dd>One of the divine beings or powers within the Pleroma.</dd>
         <dt>Kosmos</dt><dd>The material world as a whole, which this tradition treats as a prison for the spark.</dd>
-        <dt>Demiurge</dt><dd>&ldquo;The craftsman&rdquo;: the power who made the material world. Often named Ialdabaoth.</dd>
+        <dt>Demiurge</dt><dd>&ldquo;The craftsman&rdquo;: the power who made the material world. Named Yaldabaoth, also spelled Ialdabaoth.</dd>
         <dt>Archons</dt><dd>&ldquo;Rulers&rdquo;: the powers under the demiurge who hold the material order.</dd>
         <dt>Sabaoth</dt><dd>The upper archon who, in our teaching, repented and now helps souls through the last archonic layer.</dd>
         <dt>The spark</dt><dd>The portion of the fullness held in every person.</dd>

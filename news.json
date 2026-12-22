@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-22",
+    "tag": "Archive",
+    "title": "Seventeen texts now free to read",
+    "body": "The Pleroma Archive has been rebuilt as a searchable library. It opens with the Pistis Sophia, the Gospel of Thomas in Coptic, five books of Hippolytus, the Book of Enoch and more, all free to read and download.",
+    "link": "https://tribbles69.github.io/pleroma-archive/library.html"
+  },
+  {
     "date": "2026-11-24",
     "tag": "Doctrine",
     "title": "What We Hold is published",
@@ -52,7 +59,7 @@
     "date": "2026-05-20",
     "tag": "Archive",
     "title": "The Pleroma Archive continues to grow",
-    "body": "The Archive now lives on this site as its own department. Sources, restorations and submitted material are added there as they are checked; it remains editorially independent of the Church’s teaching.",
+    "body": "Sources, restorations and submitted material are added to the Archive as they are checked. It remains editorially independent of the Church’s teaching.",
     "link": "https://tribbles69.github.io/pleroma-archive/"
   }
 ]

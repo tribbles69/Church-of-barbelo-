@@ -8,7 +8,9 @@
 <meta property="og:title" content="Before the Umbrella">
 <meta property="og:description" content="A working paper on the &lsquo;Ophites&rsquo;, the originator-layer, and the case for a proto-Gnostic reclassification.">
 <meta property="og:type" content="article">
-<meta property="og:image" content="./og-image.png">
+<meta property="og:image" content="https://tribbles69.github.io/Church-of-barbelo-/og-image.png">
+<meta property="og:url" content="https://tribbles69.github.io/Church-of-barbelo-/before-the-umbrella.html">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E7E3D8">
 <link rel="icon" href="./favicon.png" sizes="64x64">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -73,7 +75,7 @@ h3{font-size:1.2rem;line-height:1.3}
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);
 }
-.masthead .wrap{display:flex;align-items:center;gap:1rem;min-height:64px;flex-wrap:wrap}
+.masthead .wrap{display:flex;align-items:center;gap:.2rem 1rem;min-height:64px;flex-wrap:wrap;padding-block:.5rem}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;margin-right:auto}
 .brand img{width:26px;height:auto}
 .brand span{
@@ -81,6 +83,10 @@ h3{font-size:1.2rem;line-height:1.3}
   font-size:.94rem;
   letter-spacing:.16em;
   text-transform:uppercase;
+}
+.menu{
+  display:none;align-items:center;min-height:44px;padding:0 .2rem;background:none;border:0;cursor:pointer;
+  font-family:var(--util);font-size:.74rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);
 }
 .nav{display:flex;gap:1.15rem;flex-wrap:wrap}
 .nav a{
@@ -238,12 +244,13 @@ h3{font-size:1.2rem;line-height:1.3}
 .foot small{font-family:var(--util);font-size:.72rem;letter-spacing:.06em;color:rgba(231,227,216,.62);line-height:1.9}
 
 @media(max-width:620px){
-  .masthead .wrap{flex-wrap:nowrap;gap:.75rem;min-height:56px}
-  .brand span{display:none}
-  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:.95rem;
-    -webkit-mask-image:linear-gradient(to right,#000 86%,transparent);mask-image:linear-gradient(to right,#000 86%,transparent)}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{white-space:nowrap;font-size:.7rem;letter-spacing:.1em}
+  .masthead .wrap{min-height:56px;gap:0 .75rem;padding-block:0}
+  .brand span{font-size:.8rem;letter-spacing:.12em}
+  .menu:not([hidden]){display:inline-flex}
+  .nav{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem;padding:.25rem 0 .9rem}
+  .nav a{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+  .menu[aria-expanded="false"] + .nav{display:none}
+  .btn{padding-inline:1.1rem}
   .band{scroll-margin-top:56px}
 }
 
@@ -296,7 +303,8 @@ sup a{text-decoration:none;font-family:var(--util);font-size:.7em;padding:0 .1em
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="./mark.png" alt=""><span>Church of Barbelo</span></a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="true" hidden>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="index.html#welcome">Welcome</a>
       <a href="index.html#teaching">Teaching</a>
       <a href="beliefs.html">What we hold</a>
@@ -309,13 +317,24 @@ sup a{text-decoration:none;font-family:var(--util);font-size:.7em;padding:0 .1em
     </nav>
   </div>
 </header>
+<script>
+/* The menu button on phones. Without scripts the links simply stay open. */
+(function(){
+  var b=document.querySelector('.menu'),n=document.getElementById('nav');
+  b.hidden=false;
+  function set(o){b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'}
+  set(false);
+  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+  n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+})();
+</script>
 
 <main class="doc wrap">
   <div class="doc-head">
     <img src="./mark.png" alt="">
     <h1>Before the Umbrella</h1>
     <p class="sub">On the &ldquo;Ophites,&rdquo; the Originator-Layer, and the Case for a Proto-Gnostic Reclassification</p>
-    <p class="issue">A working paper<br>The Pleroma Archive &middot; Church of Barbelo</p>
+    <p class="issue">A working paper<br>The Rt Revd Aaron Clews</p>
   </div>
 
   <article class="paper">
@@ -434,11 +453,11 @@ is turning <em>their</em> word against them.<sup id="fnref:6"><a class="footnote
 the record. It appears only as an outside classifier. Hippolytus is
 instructive here: he does not call the serpent-associated group he
 documents at length &ldquo;Ophite&rdquo; at all. He reports that they called
-themselves simply <em>Gnostikoi</em>, and he applies to them his own coinage,
-&ldquo;Naassene&rdquo; (from the Hebrew <em>nachash</em>, serpent), reserving &ldquo;Ophite&rdquo; for
+themselves simply <em>Gnostikoi</em>, and that they were first known as
+&ldquo;Naassenes&rdquo; (from the Hebrew <em>nachash</em>, serpent), reserving &ldquo;Ophite&rdquo; for
 a different and smaller group he also names Cainites and dismisses as
 not worth further discussion.<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
-<p>So both &ldquo;Ophite&rdquo; and &ldquo;Naassene&rdquo; are outsider vocabulary. The difference
+<p>So both &ldquo;Ophite&rdquo; and &ldquo;Naassene&rdquo; reach us only through outsiders. The difference
 in tone is real but subtle: &ldquo;Naassene&rdquo; at least uses the community&rsquo;s own
 conceptual key (the serpent as a Hebrew source-word) and comes attached
 to an account in which the group is allowed to explain itself at length,
@@ -516,22 +535,22 @@ point the sources contradict.</p>
 <p><strong>Pre-Gnostic substrate</strong> (c. 6th c. BCE to 1st c. CE). Not gnostic, and not a stratum of the tradition proper: the reservoir of materials from which the tradition was later assembled. Enochic apocalyptic, Qumran-Essene dualism, Merkabah ascent through gated heavens, Philonic allegory, Middle Platonism (Numenius in particular), Iranian dualism, and the suppressed serpent-cult behind Nehushtan. Section 2 established that these components are pre-Christian and independently attested. Their place in the scheme is as ingredients, and the distinction between ingredients and assembly is the load-bearing joint of the whole paper.</p>
 <p><strong>Proto-Gnostic</strong> (1st c. CE). The earliest stratum at which the components appear <em>assembled</em> into a working system: an unknown God beyond the cosmos, a subordinate and ignorant world-maker, a spark of the divine held in matter, salvation by knowledge rather than by belief or by works, and a revelatory inversion of Genesis in which the serpent tells the truth. Minimally Christian, or not Christian at all. Here belong the Sethian and Barbeloite material, the accounts filed under &ldquo;Ophite&rdquo; and &ldquo;Naassene,&rdquo; and the figures the heresiologists themselves place earliest: Simon Magus and the Simonians, Menander, Saturninus of Antioch.</p>
 <p><strong>Post-Christo</strong> (2nd c. CE). Systems that take the assembled cosmology and rebuild it around Christ as the central salvific fact, in open institutional competition with what became orthodoxy. Valentinus and the Italic and Oriental schools after him, Basilides and the Basilideans, the Marcosians, the Carpocratians, the Bardaisanites. The term is descriptive, and it is about <em>organisation</em> rather than chronology: what makes a system post-Christo is that Christ has become the principle around which the cosmology is arranged, not merely that it was composed after him. Cerinthus and Marcion sit at the edge of this stratum rather than inside it, and are better marked as dualist-adjacent than filed within it.</p>
-<p><strong>Transmission</strong> (3rd to 14th c.). The stratum most often absent from accounts of this material, and its absence is a principal reason flat taxonomies become incoherent. Here the cosmology hardens into standalone religions and travels. Manichaeism is the great instance: a world religion with its own canon, hierarchy and missionary apparatus, running from Roman Africa to Tang China.<sup id="fnref:t1"><a class="footnote-ref" href="#fn:t1">10</a></sup> With it belong the western dualist movements, Priscillianism in fourth-century Iberia, the Paulicians in Armenia, the Bogomils in the Balkans, and the Cathars in Languedoc. What distinguishes this stratum is neither elaboration inside the ancient milieu nor recovery from texts, but <em>carriage</em>: a dualist structure moved across geography and centuries by living communities.</p>
-<p>Mandaeism belongs here as well, and it is the exception the scheme must accommodate rather than explain away: the one current that never died and therefore never needed reconstructing.<sup id="fnref:t2"><a class="footnote-ref" href="#fn:t2">11</a></sup> Any account of this tradition that treats it as uniformly extinct is refuted by the continuous existence of Mandaean communities into the present.</p>
-<p><strong>Reconstructionist</strong> (1890 to the present). Recovery from texts rather than transmission, and the difference is categorical rather than one of degree. Jules Doinel&rsquo;s Église Gnostique (1890) and its descendants, among them the Ecclesia Gnostica Catholica and the Apostolic Johannite Church, reconstruct from heresiological report and, after 1945, from the Nag Hammadi codices. What they inherit is not a lineage but a library. This is worth stating plainly, because bodies in this stratum frequently claim apostolic succession, and the claim confuses a layer defined by recovery with one defined by carriage.</p>
+<p><strong>Transmission</strong> (3rd to 14th c.). The stratum most often absent from accounts of this material, and its absence is a principal reason flat taxonomies become incoherent. Here the cosmology hardens into standalone religions and travels. Manichaeism is the great instance: a world religion with its own canon, hierarchy and missionary apparatus, running from Roman Africa to Tang China.<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> With it belong the western dualist movements, Priscillianism in fourth-century Iberia, the Paulicians in Armenia, the Bogomils in the Balkans, and the Cathars in Languedoc. What distinguishes this stratum is neither elaboration inside the ancient milieu nor recovery from texts, but <em>carriage</em>: a dualist structure moved across geography and centuries by living communities.</p>
+<p>Mandaeism belongs here as well, and it is the exception the scheme must accommodate rather than explain away: the one current that never died and therefore never needed reconstructing.<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup> Any account of this tradition that treats it as uniformly extinct is refuted by the continuous existence of Mandaean communities into the present.</p>
+<p><strong>Reconstructionist</strong> (1890 to the present). Recovery from texts rather than transmission, and the difference is categorical rather than one of degree. Jules Doinel&rsquo;s Église Gnostique (1890) and the bodies that came after it, among them the Ecclesia Gnostica and the Apostolic Johannite Church, reconstruct from heresiological report and, after 1945, from the Nag Hammadi codices. What they inherit is not a lineage but a library. This is worth stating plainly, because bodies in this stratum frequently claim apostolic succession, and the claim confuses a layer defined by recovery with one defined by carriage.</p>
 <h3>5.2 What the scheme buys, and what it does not</h3>
 <p>The scheme distinguishes four operations that flat taxonomies collapse into one: <strong>assembly</strong> (proto-Gnostic), <strong>elaboration</strong> (post-Christo), <strong>hardening and carriage</strong> (transmission), and <strong>recovery</strong> (reconstructionist). A classification that files Valentinus, the Cathars and a twentieth-century Los Angeles bishop under a single heading is not describing a single kind of thing, and the resulting category tells a reader almost nothing about any member of it.</p>
-<p>The strata are analytic, however, not sealed, and several boundaries are genuinely fuzzy. Whether the Simonian material is early or a retrojection by heresiologists looking for a founder is unsettled. Marcion&rsquo;s inclusion in any gnostic scheme is disputed on good grounds. Most substantially, the Paulician to Bogomil to Cathar line, drawn above as continuous transmission, is the subject of a considerable revisionist literature holding that Catharism was in large part a construct of the inquisitors who described it, and that western dualism owed far less to eastern transmission than the older accounts assumed.<sup id="fnref:t3"><a class="footnote-ref" href="#fn:t3">12</a></sup> Mandaean origins are likewise unresolved.</p>
+<p>The strata are analytic, however, not sealed, and several boundaries are genuinely fuzzy. Whether the Simonian material is early or a retrojection by heresiologists looking for a founder is unsettled. Marcion&rsquo;s inclusion in any gnostic scheme is disputed on good grounds. Most substantially, the Paulician to Bogomil to Cathar line, drawn above as continuous transmission, is the subject of a considerable revisionist literature holding that Catharism was in large part a construct of the inquisitors who described it, and that western dualism owed far less to eastern transmission than the older accounts assumed.<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup> Mandaean origins are likewise unresolved.</p>
 <p>Accordingly the scheme should be received at the middle of the three confidence levels set out at the end of this paper. The substrate-to-proto boundary is load-bearing and is argued in Sections 2, 3 and 6. The remaining divisions are organisational: they can be revised, or the placement of any individual group within them contested, without disturbing the argument of Sections 1 to 4.</p>
 <figure class="plate">
-  <a href="lineage-map.html"><img src="./figure1.jpg" alt="A five-band lineage diagram of the gnostic currents, from the pre-Gnostic substrate through proto-Gnostic, post-Christo, transmission and reconstructionist strata."></a>
-  <figcaption><b>Figure 1.</b> The descent of gnosis: four strata of gnostic current on a pre-Gnostic substrate. Solid arrows mark generally accepted descent or direct influence; dashed arrows mark contested or reconstructed transmission. Orange border marks the Ophite material at issue in this paper; teal marks Mandaeism, the one unbroken survival.  <a href="lineage-map.html">Open the interactive version &rarr;</a></figcaption>
+  <a href="lineage-map.html"><img src="./lineage-map.svg" alt="A five-band lineage diagram of the gnostic currents, from the pre-Gnostic substrate through proto-Gnostic, post-Christo, transmission and reconstructionist strata."></a>
+  <figcaption><b>Figure 1.</b> The descent of gnosis: four strata of gnostic current on a pre-Gnostic substrate. Solid arrows mark generally accepted descent or direct influence; dashed arrows mark contested or reconstructed transmission. Orange border marks the Ophite material at issue in this paper; teal marks Mandaeism, the one unbroken survival.  <a href="lineage-map.html">Open the full-size map &rarr;</a></figcaption>
 </figure>
 <h2>6. The corroborating stratigraphy: Sethian redactional layers</h2>
 <p>The priority-claim embedded in &ldquo;proto-Gnostic&rdquo; does not rest on Irenaeus
 alone. It finds independent support in the redactional analysis of the
 Nag Hammadi Sethian corpus, associated especially with the work of John
-D. Turner.<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup></p>
+D. Turner.<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup></p>
 <p>Several Sethian-family texts, among them <em>Zostrianos</em>, <em>Allogenes</em>, the
 <em>Three Steles of Seth</em>, contain little or no Christian content and read,
 on their own terms, as Jewish-Platonist philosophical ascent texts.
@@ -794,6 +813,30 @@ T. Rasimus, Paradise Reconsidered in Gnostic Mythmaking: Rethinking
 Sethianism in Light of the Ophite Evidence (Brill, 2009).&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
 </li>
 <li id="fn:9">
+<p>On Manichaeism as a fully independent religion rather than a
+gnostic school, see N. J. Baker-Brian, Manichaeism: An Ancient Faith
+Rediscovered (T&amp;T Clark, 2011), and the survey in K. Rudolph, Gnosis
+(English tr., 1983), part 4. Its geographic range, from Roman North
+Africa to Tang-dynasty China, is itself the argument for treating
+carriage as a distinct operation.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:10">
+<p>On Mandaean continuity, see J. J. Buckley, The Mandaeans: Ancient
+Texts and Modern People (Oxford University Press, 2002), which
+reconstructs Mandaean scribal transmission across roughly a
+millennium from colophon evidence. Mandaean origins remain disputed;
+the continuity of the community into the modern period does not.&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:11">
+<p>The revisionist case is made most forcefully in R. I. Moore, The
+War on Heresy (Harvard University Press, 2012), and M. G. Pegg, A
+Most Holy War (Oxford University Press, 2008), both arguing that
+&ldquo;Catharism&rdquo; as an organised dualist church was substantially
+constructed by its persecutors. The older transmission model is
+defended by B. Hamilton and others. The line drawn in the figure
+follows the traditional account and should be read as contested.&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:12">
 <p>J. D. Turner, Sethian Gnosticism and the Platonic Tradition,
 Bibliothèque copte de Nag Hammadi, Section «Études» 6 (Quebec:
 Presses de l&rsquo;Université Laval; Louvain/Paris: Peeters, 2001). Turner
@@ -803,31 +846,7 @@ post-Christian phases, arguing that Sethianism seems to antedate the
 Christian school of Valentinus (c. 120&ndash;160 CE) and that several of
 its treatises follow &ldquo;descent&rdquo; versus &ldquo;ascent&rdquo; redactional patterns.
 &ldquo;Sethian&rdquo; is Turner&rsquo;s modern analytic grouping, not an ancient
-self-designation.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
-</li>
-<li id="fn:t1">
-<p>On Manichaeism as a fully independent religion rather than a
-gnostic school, see N. J. Baker-Brian, Manichaeism: An Ancient Faith
-Rediscovered (T&amp;T Clark, 2011), and the survey in K. Rudolph, Gnosis
-(English tr., 1983), part 4. Its geographic range, from Roman North
-Africa to Tang-dynasty China, is itself the argument for treating
-carriage as a distinct operation.&#160;<a class="footnote-backref" href="#fnref:t1" title="Jump back to footnote 10 in the text">&#8617;</a></p>
-</li>
-<li id="fn:t2">
-<p>On Mandaean continuity, see J. J. Buckley, The Mandaeans: Ancient
-Texts and Modern People (Oxford University Press, 2002), which
-reconstructs Mandaean scribal transmission across roughly a
-millennium from colophon evidence. Mandaean origins remain disputed;
-the continuity of the community into the modern period does not.&#160;<a class="footnote-backref" href="#fnref:t2" title="Jump back to footnote 11 in the text">&#8617;</a></p>
-</li>
-<li id="fn:t3">
-<p>The revisionist case is made most forcefully in R. I. Moore, The
-War on Heresy (Harvard University Press, 2012), and M. G. Pegg, A
-Most Holy War (Oxford University Press, 2008), both arguing that
-&ldquo;Catharism&rdquo; as an organised dualist church was substantially
-constructed by its persecutors. The older transmission model is
-defended by B. Hamilton and others. The line drawn in the figure
-follows the traditional account and should be read as contested.&#160;<a class="footnote-backref" href="#fnref:t3" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+self-designation.&#160;<a class="footnote-backref" href="#fnref:12" title="Jump back to footnote 12 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>
