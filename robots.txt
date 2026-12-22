@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tribbles69.github.io/Church-of-barbelo-/sitemap.xml
